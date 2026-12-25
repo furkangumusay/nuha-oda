@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nüha ürün tanıtım ve makam odası</title>
+<meta name="description" content="Makam görüşmesi ve ürün tanıtım videosu için tek oda. Odayı 360 derece gezin, tanıtım filmini izleyin.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1d2021">
+<meta property="og:title" content="Nüha ürün tanıtım ve makam odası">
+<meta property="og:description" content="Odayı 360 derece gezin, tanıtım filmini izleyin.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://furkangumusay.github.io/nuha-oda/gorsel/paylasim.jpg">
+<link rel="icon" href="ikon.svg" type="image/svg+xml">
+<link rel="preload" href="yazi/ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<main>
+  <section class="gezinti" id="gez" aria-label="Odayı 360 derece gezin">
+    <div class="sahne" id="sahne" tabindex="0" role="application" aria-label="360 derece oda görünümü. Sürükleyerek ya da ok tuşlarıyla bakın.">
+      <img class="yedek" src="gorsel/giris-1920.jpg" srcset="gorsel/giris-960.jpg 960w, gorsel/giris-1920.jpg 1920w" sizes="100vw" width="1920" height="1080" alt="Kapıdan makam duvarına bakış: taş duvar, meşe lambri, dikey bahçe ve çalışma masası">
+      <canvas id="tuval"></canvas>
+    </div>
+    <div class="baslik">
+      <h1>Nüha ürün tanıtım ve makam odası</h1>
+      <p id="ipucu">Çevreye bakmak için sürükleyin</p>
+    </div>
+    <div class="duraklar" role="group" aria-label="Bakış noktası">
+      <button type="button" data-durak="giris" aria-pressed="true">Kapıdan</button>
+      <button type="button" data-durak="oturma" aria-pressed="false">Koltuklardan</button>
+      <button type="button" data-durak="makam" aria-pressed="false">Makamdan</button>
+      <button type="button" data-durak="cekim" aria-pressed="false">Çekim anı</button>
+    </div>
+  </section>
+
+  <!--FILM-->
+
+  <section class="duzen">
+    <div class="ic">
+      <h2>Aynı oda, iki düzen</h2>
+      <p>Çizgiyi kaydırın. Koltuklar kenara, tekerlekli ürün kaidesi ortaya gelir.</p>
+    </div>
+    <div class="kiyas" id="kiyas">
+      <img src="gorsel/donusum-1-1920.jpg" srcset="gorsel/donusum-1-960.jpg 960w, gorsel/donusum-1-1920.jpg 1920w" sizes="(min-width:1240px) 1200px, 100vw" width="1920" height="1080" loading="lazy" alt="Çekim düzeni: ürün kaidesi masanın önünde, koltuklar duvar kenarında">
+      <img class="ust" src="gorsel/donusum-0-1920.jpg" srcset="gorsel/donusum-0-960.jpg 960w, gorsel/donusum-0-1920.jpg 1920w" sizes="(min-width:1240px) 1200px, 100vw" width="1920" height="1080" loading="lazy" alt="Makam düzeni: koltuklar sehpanın çevresinde">
+      <span class="etiket sol">Makam</span><span class="etiket sag">Çekim</span>
+      <span class="cizgi" aria-hidden="true"></span>
+      <input type="range" min="0" max="100" value="50" aria-label="Makam ve çekim düzenini karşılaştır">
+    </div>
+  </section>
+
+  <section class="detaylar">
+    <div class="ic">
+      <h2>Odada neler var</h2>
+    </div>
+    <div class="izgara">
+      <figure class="genis"><img src="gorsel/kadraj-0-1920.jpg" srcset="gorsel/kadraj-0-960.jpg 960w, gorsel/kadraj-0-1920.jpg 1920w" sizes="(min-width:1240px) 1200px, 100vw" width="1920" height="1080" loading="lazy" alt="Raygen-X bidonları ürün kaidesinde, arkada ışıklı taş duvar">
+        <figcaption><h3>Kameranın gördüğü</h3><p>Ürün 88 cm yüksekliğindeki kaidede durur, arkasında ışıklı taş duvar kalır. Kaide çekimden sonra kredansın yanına çekilir.</p></figcaption></figure>
+      <figure><img src="gorsel/raf-0-1920.jpg" srcset="gorsel/raf-0-960.jpg 960w, gorsel/raf-0-1920.jpg 1920w" sizes="(min-width:760px) 50vw, 100vw" width="1920" height="1080" loading="lazy" alt="İki ışıklı meşe rafta Raygen-X bidonları">
+        <figcaption><h3>Ürün rafları</h3><p>160 cm uzunluğunda iki meşe raf, altlarında gizli ışık. Ürünler çekimden önce kolayca değişir.</p></figcaption></figure>
+      <figure><img src="gorsel/ters-0-1920.jpg" srcset="gorsel/ters-0-960.jpg 960w, gorsel/ters-0-1920.jpg 1920w" sizes="(min-width:760px) 50vw, 100vw" width="1920" height="1080" loading="lazy" alt="Makamdan kapıya bakış: iki ışık paneli, kapalı perde ve kamera sehpası">
+        <figcaption><h3>Işık ve perde</h3><p>İki panel ürünü ve konuşanı önden aydınlatır. Kalın perde gün ışığını keser, yankıyı azaltmaya yardım eder.</p></figcaption></figure>
+      <figure><img src="gorsel/makam-0-1920.jpg" srcset="gorsel/makam-0-960.jpg 960w, gorsel/makam-0-1920.jpg 1920w" sizes="(min-width:760px) 50vw, 100vw" width="1920" height="1080" loading="lazy" alt="Makam duvarı: koyu taş, meşe lambri ve çalışma masası">
+        <figcaption><h3>Makam duvarı</h3><p>Ortada koyu taş, iki yanda meşe lambri ve dikey bahçe. Işık çerçevenin içine gizli.</p></figcaption></figure>
+      <figure><img src="gorsel/harita-0-1920.jpg" srcset="gorsel/harita-0-960.jpg 960w, gorsel/harita-0-1920.jpg 1920w" sizes="(min-width:760px) 50vw, 100vw" width="1920" height="1080" loading="lazy" alt="Siyah Türkiye haritası, Antalya'dan çıkan altın çizgiler">
+        <figcaption><h3>Türkiye haritası</h3><p>Mat siyah harita 155 cm genişliğinde. Antalya'dan şehirlere altın renkli çizgiler uzanır.</p></figcaption></figure>
+    </div>
+  </section>
+</main>
+<footer class="ic"><p>Tasarım önerisidir. Görüntüler bilgisayarda çizilmiştir, ölçüler uygulamadan önce yerinde kontrol edilir.</p></footer>
+<script src="oda.js" defer></script>
+</body>
+</html>
