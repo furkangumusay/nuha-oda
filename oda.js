@@ -40,11 +40,14 @@
   const iste = () => { if (!bekliyor) { bekliyor = true; requestAnimationFrame(ciz); } };
   function don(x, y) { yaw = (yaw + x + 540) % 360 - 180; egim = Math.max(-75, Math.min(75, egim + y)); iste(); }
 
-  const buyuk = Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE), innerWidth * (devicePixelRatio || 1) > 900 ? 4096 : 2048) >= 4096;
-  const yukle = ad => dokular[ad] ||= (async () => {
-    const im = new Image(); im.src = `gorsel/360-${ad}-${buyuk ? 4096 : 2048}.jpg`;
+  const enCok = gl.getParameter(gl.MAX_TEXTURE_SIZE), nokta = innerWidth * (devicePixelRatio || 1);
+  const boy = nokta > 900 && enCok >= 4096 ? 4096 : 2048;
+  // büyük ekranda önce 4096 açılır, 8192 hazır olunca yerine geçer
+  const keskin = enCok >= 8192 && Math.min(innerWidth, innerHeight) >= 600 && nokta > 1000 && !navigator.connection?.saveData;
+  const yukle = (ad, b = boy) => dokular[ad + b] ||= (async () => {
+    const im = new Image(); im.src = `gorsel/360-${ad}-${b}.jpg`;
     // görüntü ekranı bekletmeden çözülür
-    try { await im.decode(); } catch (h) { delete dokular[ad]; throw h; }
+    try { await im.decode(); } catch (h) { delete dokular[ad + b]; throw h; }
     const d = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, d);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im);
     for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.REPEAT], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
@@ -58,6 +61,12 @@
       const d = await yukle(ad); if (n !== sonIstek) return;
       etkin = d; [yaw, egim] = BASLA[ad]; hizX = hizY = 0;
       iste(); tuval.classList.add('hazir'); ipucu.textContent = 'Çevreye bakmak için sürükleyin';
+      if (keskin) yukle(ad, 8192).then(d8 => {
+        if (n !== sonIstek) return;
+        etkin = d8; iste();
+        // bellekte tek büyük görüntü kalır
+        for (const k of Object.keys(dokular)) if (k.endsWith('8192') && k !== ad + 8192) { dokular[k].then(x => gl.deleteTexture(x), () => {}); delete dokular[k]; }
+      }, () => {});
     } catch { if (n === sonIstek) ipucu.textContent = 'Görünüm yüklenemedi. Bağlantınızı kontrol edip düğmeye yeniden basın.'; }
   }
   dugmeler.forEach(b => b.addEventListener('click', () => git(b.dataset.durak)));
