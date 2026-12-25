@@ -8,7 +8,7 @@
   sur.addEventListener('input', () => kiyas.style.setProperty('--k', sur.value + '%'));
 
   // yaw 0 makam duvarına, 180 kapıya bakar
-  const BASLA = { giris: [-12, -6], oturma: [8, -8], makam: [180, -8], cekim: [0, -8] };
+  const BASLA = { giris: [-12, -6], oturma: [8, -8], makam: [180, -8], cekim: [0, -8], tavan: [0, 38] };
   const gl = tuval.getContext('webgl', { antialias: false, alpha: false });
   if (!gl) { ipucu.textContent = 'Bu tarayıcı 360 derece görünümü açamıyor. Aşağıdaki görsellere bakabilirsiniz.'; document.querySelector('.duraklar').hidden = true; return; }
 
